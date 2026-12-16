@@ -1,0 +1,32 @@
+---
+---
+<nav class="t" id="menu" aria-label="Secciones">
+  <a class="brand" href="/">Emanuel Almario</a>
+  <button class="root" id="menu-btn" aria-expanded="false" aria-controls="menu-lista" aria-label="Abrir menú"><span>Emanuel Almario</span> <i>[+]</i></button>
+  <ul id="menu-lista">
+    <li><a href="/#proyectos">Proyectos</a></li>
+    <li><a href="/#stack">Stack</a></li>
+    <li><a href="/#sobre-mi">Sobre mí</a></li>
+    <li><a href="/#contacto">Contacto ↗</a></li>
+  </ul>
+</nav>
+
+<script>
+const t = document.getElementById('menu')!, rt = document.getElementById('menu-btn')!;
+let pin = false, tm = 0, restoringFocus = false;
+const set = (o: boolean) => {
+  if (t.classList.contains('open') === o) return;
+  t.classList.toggle('open', o); rt.setAttribute('aria-expanded', String(o));
+  rt.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú');
+  rt.querySelector('i')!.textContent = o ? '[−]' : '[+]';
+};
+t.addEventListener('pointerenter', () => { clearTimeout(tm); if (!t.classList.contains('open')) set(true); });
+t.addEventListener('pointerleave', () => { if (!pin) tm = window.setTimeout(() => set(false), 350); });
+rt.addEventListener('click', () => { pin = !pin || !t.classList.contains('open'); set(pin); });
+t.addEventListener('focusout', (e) => { if (!pin && !t.contains(e.relatedTarget as Node)) set(false); });
+rt.addEventListener('focus', () => { if (restoringFocus) { restoringFocus = false; return; } set(true); });
+// en pantallas táctiles no hay «salir con el puntero»: un toque fuera lo cierra
+addEventListener('pointerdown', (e) => { if (t.classList.contains('open') && !t.contains(e.target as Node)) { pin = false; set(false); } });
+t.addEventListener('keydown', (e) => { if (e.key === 'Escape' && t.classList.contains('open')) { e.preventDefault(); pin = false; set(false); restoringFocus = true; rt.focus(); } });
+t.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) { pin = false; set(false); } });
+</script>

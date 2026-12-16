@@ -1,0 +1,353 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="GArepas Management · Emanuel Almario" description="Cómo funciona una venta en la consola interna de un negocio de arepas.">
+<main class="s-ga">
+<a class="volver" href="/#proyectos">← Proyectos</a>
+
+<section class="intro" id="intro" data-dark aria-labelledby="ga-t"><div class="in">
+  <div class="top">
+    <div class="lock"><img src="/img/ga/logo-gordo-arepas.png" alt=""><div><h1 class="n" id="ga-t">GAREPAS MANAGEMENT</h1><div class="c">Software de gestión para el negocio · Cartagena</div></div></div>
+    <p class="ante">MIGRACIÓN <br>CON IA</p>
+  </div>
+  <div>
+    <p class="res">GArepas es un negocio familiar de arepas en Cartagena. <em>Antes llevaban inventario, ventas, gastos y deudas de forma descentralizada y con métodos manuales, como anotar en papel.</em> La V3 migra su software existente a Next.js con la misma funcionalidad: registra ventas, descuenta inventario, controla la producción y cierra la caja del día.</p>
+    <p class="wc">Elegí Next.js para usar React Bits. Definí guardrails contra funciones nuevas y cambios fuera de alcance. La IA realizó la migración y generó el código. Creé pruebas equivalentes basadas en las de Spring Boot: todas pasaron. V3 no está desplegada ni la usa el negocio. Mi hermano autorizó publicar este caso.</p>
+  </div>
+  <div class="vers">
+    <h2>VERSIONES</h2>
+     <div><b>V3</b><span>Migración web · no desplegada<small>Next.js 16 · TypeScript · Drizzle · PostgreSQL</small></span></div>
+     <div class="old"><b>V2</b><span>Software existente en Java<small>Spring Boot · Thymeleaf · mismas tablas y reglas</small></span></div>
+  </div>
+</div></section>
+
+<section class="pin" id="ga" aria-label="GArepas Management: recorrido de una venta">
+  <div class="stick" id="stick">
+    <div id="css3d" aria-hidden="true"></div>
+    <div class="fadeL"></div>
+     <div class="chlab">GAREPAS MANAGEMENT · V3<h2>El recorrido de una venta</h2></div>
+    <div class="panel">
+       <div class="step on"><code>/pos</code><h3>Todo empieza en la caja.</h3><p>El cajero arma el pedido en el punto de venta. Dos líneas son del mismo producto: una lleva una nota.</p></div>
+       <div class="step"><code>registrarVenta(formData)</code><h3>Una Server Action recibe el pedido.</h3><p>Comprueba la sesión y lee las líneas del formulario. Desde aquí, todo ocurre dentro de una transacción.</p></div>
+       <div class="step"><code>jornadas.activa = true</code><h3>Sin caja abierta, no hay venta.</h3><p>Lo primero es buscar la jornada activa. Si nadie abrió la caja del día, la venta se rechaza.</p></div>
+       <div class="step"><code>Map&lt;productoId, cantidad&gt;</code><h3>Consolidar antes de bloquear.</h3><p>Las líneas repetidas se suman por producto. Así la validación de stock trabaja con la cantidad real: dos arepas, no una y una.</p></div>
+       <div class="step"><code>ORDER BY id FOR UPDATE</code><h3>Bloquear en orden de id.</h3><p>Los productos se bloquean siempre en el mismo orden, así dos cajas a la vez nunca se esperan en círculo. Lo que es bajo pedido no valida stock.</p></div>
+       <div class="step"><code>db.transaction(…)</code><h3>Se escribe todo o nada.</h3><p>Se guarda la venta como ACTIVA y ligada a su jornada, una fila de detalle por línea, y se descuenta el stock. Si algo falla, se deshace todo.</p></div>
+       <div class="step"><code>revalidatePath("/ventas")</code><h3>La pantalla ya lo sabe.</h3><p>La caja y el historial se refrescan solos: la venta aparece arriba en Ventas.</p></div>
+    </div>
+    <div class="rail" id="rail"><span class="on">Punto de venta</span><span>Server Action</span><span>Jornada</span><span>Consolidar</span><span>Bloquear</span><span>Escribir</span><span>Ventas</span></div>
+     <div class="draft">[capturas con datos de demostración · ids y stock de ejemplo]</div>
+  </div>
+</section>
+
+<section class="after" id="gen"><h2>Siguiente proyecto</h2><p><a href="/proyectos/sincruce">sincruce · en prueba →</a></p></section>
+
+<!-- objetos del recorrido -->
+<template id="tpl">
+  <div class="pnl shot" data-st="0" data-f=".845,.37,.29,.36"><img src="/img/ga/a-pos.png" alt="">
+    <div class="ov ov-badge" id="badge">0</div>
+    <div class="ov ov-ped" id="ped">
+      <div><span>Gordo Arepa ×1</span><span>$ 25.000</span></div>
+      <div><span>Gordo Arepa ×1 <small>· nota: para llevar</small></span><span>$ 25.000</span></div>
+      <div><span>Bandejas x6 ×1</span><span>$ 18.000</span></div>
+    </div>
+    <span class="tag">captura de la v3 · datos de demostración</span></div>
+
+  <div class="pnl code" data-st="1"><div class="cap">src/app/actions/ventas.ts<i>"use server"</i></div><pre><span class="k">export async function</span> registrarVenta(_estado, formData) &#123;
+  <span class="hl" id="hl1"><span class="k">await</span> requireSesion(<span class="s">"/pos"</span>);</span>
+  <span class="hl" id="hl2"><span class="k">const</span> leidas = leerLineas(formData);</span>
+  <span class="c">// forma de pago, cliente, canal…</span>
+  ventaId = <span class="k">await</span> db.transaction(<span class="k">async</span> (tx) =&gt; &#123;
+    <span class="c">// jornada → consolidar → bloquear → escribir</span>
+  &#125;);
+&#125;</pre></div>
+
+  <div class="pnl card jor" data-st="2"><div class="cap">JORNADA<i>tabla jornadas</i></div><div class="body">
+    <div class="sql">select … from jornadas<br>where activa = true<br>order by fecha_apertura desc</div>
+    <div class="row"><span><b>Jornada #31</b> <span class="mut">· caja del día</span></span><span class="pill">abierta</span></div></div></div>
+
+  <div class="pnl card c3" data-st="3"><div class="cap">CONSOLIDAR<i>new Map()</i></div><div class="body map">
+    <div class="ls" id="cl"><div>Gordo Arepa ×1</div><div>Gordo Arepa ×1 · nota</div><div>Bandejas x6 ×1</div></div>
+    <div class="arrow">→</div>
+    <div class="res">Map &#123;<br>&nbsp;&nbsp;4 → <b id="m4">1</b>,&nbsp;&nbsp;<span class="mut">// Gordo Arepa</span><br>&nbsp;&nbsp;9 → <b>1</b>&nbsp;&nbsp;&nbsp;<span class="mut">// Bandejas x6</span><br>&#125;</div></div></div>
+
+  <div class="pnl card c4" data-st="4"><div class="cap">BLOQUEAR Y VALIDAR<i>tabla productos</i></div><div class="body">
+    <div class="sql">select * from productos where id in (4, 9)<br>order by id <b>for update</b></div>
+    <table><thead><tr><th>id</th><th>nombre</th><th>bajo_pedido</th><th class="num">stock_actual</th><th class="num">pide</th><th>¿pasa?</th></tr></thead>
+    <tbody><tr id="r4"><td>4<svg class="lockic" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#a63d12"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#a63d12" stroke-width="1.8" fill="none"/></svg></td><td>Gordo Arepa</td><td>sí</td><td class="num mut">—</td><td class="num">2</td><td id="v4" class="mut">—</td></tr>
+    <tr id="r9"><td>9<svg class="lockic" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#a63d12"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#a63d12" stroke-width="1.8" fill="none"/></svg></td><td>Bandejas x6</td><td>no</td><td class="num">6</td><td class="num">1</td><td id="v9" class="mut">—</td></tr></tbody></table></div></div>
+
+  <div class="pnl write" data-st="5"><div class="cap">ESCRIBIR<i>una sola transacción</i></div><div class="body">
+     <div class="full"><div class="table-label">insert into ventas</div><table><thead><tr><th>id</th><th>total</th><th>forma_pago</th><th>estado</th><th>jornada_id</th></tr></thead><tbody><tr class="new hid" id="w1"><td>1002</td><td>$ 68.000</td><td>EFECTIVO</td><td><b>ACTIVA</b></td><td>31</td></tr></tbody></table></div>
+     <div><div class="table-label">insert into detalle_ventas</div><table><thead><tr><th>producto</th><th class="num">cant.</th><th>nota</th></tr></thead><tbody>
+      <tr class="new hid" id="w2"><td>4 · Gordo Arepa</td><td class="num">1</td><td class="mut">—</td></tr>
+      <tr class="new hid" id="w3"><td>4 · Gordo Arepa</td><td class="num">1</td><td>para llevar</td></tr>
+      <tr class="new hid" id="w4"><td>9 · Bandejas x6</td><td class="num">1</td><td class="mut">—</td></tr></tbody></table></div>
+     <div><div class="table-label">update productos</div><table><thead><tr><th>id</th><th class="num">stock_actual</th></tr></thead><tbody>
+      <tr><td>4 · bajo pedido</td><td class="num mut">no cambia</td></tr>
+      <tr id="w5"><td>9 · Bandejas x6</td><td class="num"><span id="stk">6</span></td></tr></tbody></table></div>
+  </div></div>
+
+  <div class="pnl shot" data-st="6" data-f=".5815,.5,.797,1"><img src="/img/ga/a-ventas.png" alt="">
+    <div class="ov ov-row" id="vrow"><span class="a">#1002</span><span class="b">21 de nov, 09:05 p. m.</span><span class="c">—</span><span class="d">Gordo Arepa ×1, Gordo Arepa ×1, Bandejas x6 ×1</span><span class="e">$ 68.000</span><span class="f">Efectivo</span><span class="g">Activa</span></div>
+    <span class="tag">captura de la v3 · datos de demostración</span></div>
+
+   <div class="ticket" id="ticket"><div class="ticket-title">PEDIDO<span id="tk-id">sin guardar</span></div>
+    <div class="ln" id="ln1"><span>Gordo Arepa <small>producto 4</small></span><span class="q" id="q1">×1</span></div>
+    <div class="ln" id="ln2"><span>Gordo Arepa <small>nota: para llevar</small></span><span>×1</span></div>
+    <div class="ln"><span>Bandejas x6 <small>producto 9</small></span><span>×1</span></div>
+    <div class="tot"><span>Total</span><span>$ 68.000</span></div>
+    <span class="st">#1002 · ACTIVA</span></div>
+</template>
+</main>
+<style is:global>
+
+.s-ga{
+.volver{position:absolute;top:86px;left:56px;z-index:5;color:#fff!important;font:600 13px "Martian Mono";color:inherit;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.intro{view-transition-name:ga}
+&{
+
+  --papel:#fffbf3;--rojo:#fb2b4a;--rojo-osc:#fb2b4a;--tinta:#15110a;--suave:#48423b;
+
+  --ga-tinta:#1b1512;--ga-crema:#f6efe6;--ga-arena:#c9b6a3;--ga-oro:#e9c9a0;--ga-terra:#a63d12;--ga-lienzo:#f6f5f2;--ga-sup:#ffffff;--ga-linea:#e6e1d9;--ga-gris:#6b625b;
+}
+&{background:var(--papel);color:var(--tinta);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.mono{font-family:"Martian Mono",monospace}
+.copy{cursor:pointer;font:500 13px "Martian Mono";background:var(--rojo);color:var(--papel);border:1.5px solid var(--tinta);border-radius:999px;height:42px;padding:0 18px}
+.head{padding:120px 56px 56px}
+.head small{font:12px "Martian Mono";color:var(--rojo-osc);letter-spacing:.08em}
+.head h2{font:800 clamp(56px,7vw,108px)/.9 "Bricolage Grotesque";letter-spacing:-.04em;margin-top:14px}
+.intro{background:var(--ga-tinta);color:var(--ga-crema);padding:128px 56px 112px}
+.intro .in{max-width:1480px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:96px}
+.intro .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:40px;margin-bottom:48px;border-bottom:1px solid #3a302a}
+.lock{display:flex;gap:28px;align-items:center}
+.lock img{width:120px;height:auto}
+.lock .n{font:400 120px/.82 "Bebas Neue";letter-spacing:.01em}
+.lock .c{font:400 13px "Inter";color:var(--ga-arena);margin-top:12px}
+.ante{font:600 12px "Inter";letter-spacing:.14em;color:var(--ga-oro);text-align:right;line-height:2}
+.intro p.res{font:400 22px/1.55 "Inter";color:var(--ga-crema);max-width:40ch}
+.intro p.res em{font-style:normal;color:var(--ga-oro)}
+.wc{font:11px "Martian Mono";color:var(--ga-arena);margin-top:16px}
+ .vers h2{font:600 12px "Inter";letter-spacing:.14em;color:var(--ga-arena);margin-bottom:18px}
+.vers div{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:baseline;font:500 15px/1.5 "Inter";padding:16px 0;border-top:1px solid #3a302a}
+.vers b{font:600 11px "Martian Mono";letter-spacing:.06em;padding:5px 0;text-align:center;border-radius:4px;background:var(--ga-terra);color:var(--ga-crema)}
+.vers div.old b{background:transparent;border:1px solid var(--ga-arena);color:var(--ga-arena)}
+.vers div.old{color:var(--ga-arena)}
+.vers small{display:block;font:400 13px "Inter";color:var(--ga-arena)}
+.pin{height:1500vh;position:relative;background:var(--ga-lienzo)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--ga-lienzo)}
+#css3d{position:absolute;inset:0}
+.fadeL{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--ga-lienzo) 0,var(--ga-lienzo) 28vw,rgba(246,245,242,0) 42vw)}
+.chlab{position:absolute;left:56px;top:96px;z-index:3;font:600 12px "Inter";letter-spacing:.14em;color:var(--ga-terra)}
+.chlab b{display:block;font:400 44px/.95 "Bebas Neue";letter-spacing:.01em;color:var(--ga-tinta);margin-top:6px}
+.panel{position:absolute;left:56px;top:50%;transform:translateY(-36%);width:min(400px,30vw);z-index:3}
+.step{position:absolute;top:0;left:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.step.on{opacity:1;transform:none}
+.step code{font:12px "Martian Mono";color:var(--ga-terra);background:#ece6dd;padding:4px 8px;border-radius:4px}
+ .step h3{font:700 32px/1.08 "Bricolage Grotesque";letter-spacing:-.02em;margin:16px 0 12px;color:var(--ga-tinta)}
+.step p{font:400 17px/1.55 "Inter";color:var(--ga-gris)}
+.rail{position:absolute;right:56px;bottom:24px;z-index:3;display:flex;flex-direction:row;gap:18px;font:11px "Martian Mono";color:#b5aca2;text-align:right}
+.rail span{transition:color .5s}
+.rail span.on{color:var(--ga-tinta)}
+.rail span.on::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ga-terra);margin-left:8px}
+.draft{position:absolute;left:56px;bottom:56px;font:11px "Martian Mono";color:#a39a90;z-index:3}
+.pnl{background:var(--ga-sup);border:1px solid var(--ga-linea);border-radius:14px;box-shadow:0 30px 60px -30px rgba(27,21,18,.35),0 2px 0 rgba(27,21,18,.04);font-family:"Inter";color:var(--ga-tinta);overflow:hidden}
+.pnl .cap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--ga-linea);font:600 12px "Inter";letter-spacing:.08em;color:var(--ga-gris)}
+.pnl .cap i{font:11px "Martian Mono";font-style:normal;color:var(--ga-terra);letter-spacing:0}
+.shot{width:1152px;position:relative}
+.shot img{display:block;width:100%}
+.shot .tag{position:absolute;left:14px;bottom:12px;font:10px "Martian Mono";background:rgba(27,21,18,.78);color:var(--ga-crema);padding:4px 8px;border-radius:4px}
+.ov{position:absolute;background:#fff;font:500 13px "Inter";color:var(--ga-tinta)}
+.ov-ped{left:72%;top:26.4%;width:25.6%;padding:8px 6px}
+.ov-ped div{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px dashed var(--ga-linea);opacity:0;transform:translateX(10px);transition:all .5s}
+.ov-ped div.in{opacity:1;transform:none}
+.ov-ped small{color:var(--ga-gris);font-weight:400}
+.ov-badge{left:78.3%;top:22.9%;width:2.2%;height:3%;border-radius:4px;background:#ece6dd;display:grid;place-items:center;font:600 11px "Inter"}
+.ov-row{left:18.3%;right:2.2%;top:28.9%;height:5.9%;background:#fbefe8;display:block;opacity:0;transform:translateY(-14px);transition:all .8s cubic-bezier(.2,.7,.2,1);border-left:3px solid var(--ga-terra)}
+.ov-row.in{opacity:1;transform:none}
+.ov-row span{position:absolute;top:50%;transform:translateY(-50%);font:400 10.5px "Inter";white-space:nowrap}
+.ov-row .a{left:1.1%;color:var(--ga-terra);font-weight:600}
+.ov-row .b{left:7.1%}
+.ov-row .c{left:21.4%}
+.ov-row .d{left:33.1%}
+.ov-row .e{right:30.9%}
+.ov-row .f{left:71.2%}
+.ov-row .g{left:82%;color:#fb2b4a;font-weight:600}
+.code{width:840px;background:var(--ga-tinta);border-color:#2b231e;color:var(--ga-crema)}
+.code .cap{border-color:#2b231e;color:var(--ga-arena)}
+.code pre{font:14px/1.75 "Martian Mono";padding:22px 26px;white-space:pre}
+.code .k{color:#e2703a}
+.code .s{color:var(--ga-oro)}
+.code .c{color:#8d8178}
+.code .hl{background:rgba(226,112,58,.16);display:inline-block;width:100%;margin:0 -26px;padding:0 26px;transition:background .5s}
+.card{width:760px}
+.c3{width:820px}
+.c4{width:860px}
+.card .body{padding:22px 24px}
+table{border-collapse:collapse;width:100%;font:13px "Inter"}
+th{font:600 11px "Inter";letter-spacing:.08em;color:var(--ga-gris);text-align:left;padding:10px 12px;border-bottom:1px solid var(--ga-linea);background:#faf8f5}
+td{padding:12px;border-bottom:1px solid var(--ga-linea);font-variant-numeric:tabular-nums;transition:background .5s,color .5s}
+td.num,th.num{text-align:right}
+tr.lk td{background:#fbefe8}
+.lockic{display:inline-block;width:14px;height:14px;margin-left:8px;vertical-align:-2px;opacity:0;transform:scale(.4);transition:all .45s cubic-bezier(.3,1.5,.5,1)}
+tr.lk .lockic{opacity:1;transform:none}
+.ok{color:#fb2b4a;font-weight:600}
+.mut{color:var(--ga-gris)}
+.sql{font:12.5px/1.6 "Martian Mono";color:var(--ga-terra);background:#f6f1ea;border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.map{display:flex;gap:26px;align-items:center}
+.map .ls{flex:1}
+.map .ls div{font:13px "Inter";padding:9px 12px;border:1px solid var(--ga-linea);border-radius:8px;margin-bottom:8px;transition:all .7s cubic-bezier(.2,.7,.2,1)}
+.map .arrow{font:22px "Inter";color:var(--ga-terra)}
+.map .res{flex:1;font:14px/1.8 "Martian Mono";background:#f6f1ea;border-radius:8px;padding:14px 16px}
+.map .res b{color:var(--ga-terra);font-weight:500}
+.write{width:1000px}
+.write .body{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px}
+ .write .table-label{font:600 12px "Martian Mono";color:var(--ga-terra);margin-bottom:8px}
+.write .full{grid-column:1/-1}
+tr.new td{background:#fbefe8;animation:none}
+tr.hid{opacity:0}
+tr{transition:opacity .6s}
+.jor .row{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--ga-linea);border-radius:10px;padding:16px 18px;margin-top:14px}
+.pill{font:600 12px "Inter";padding:4px 10px;border-radius:999px;background:#fde6e9;color:#fb2b4a}
+.ticket{width:250px;background:#fffdf9;border-radius:6px 6px 0 0;padding:16px 16px 26px;font:12px "Inter";color:var(--ga-tinta);box-shadow:0 26px 40px -18px rgba(27,21,18,.45);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x}
+ .ticket-title{font:400 22px/1 "Bebas Neue";letter-spacing:.02em;display:flex;justify-content:space-between}
+ .ticket-title span{font:500 11px "Martian Mono";color:var(--ga-gris);align-self:center}
+.ticket .ln{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--ga-linea);overflow:hidden;max-height:40px;transition:max-height .6s,opacity .5s,padding .6s}
+.ticket .ln small{display:block;color:var(--ga-gris);font-size:11px}
+.ticket .ln.gone{max-height:0;opacity:0;padding:0;border:0}
+.ticket .tot{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+.ticket .st{margin-top:12px;font:600 11px "Martian Mono";letter-spacing:.06em;color:var(--ga-terra);border:1.5px solid var(--ga-terra);border-radius:4px;padding:5px 8px;display:inline-block;transform:rotate(-4deg) scale(1.6);opacity:0;transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+.ticket.stamped .st{opacity:1;transform:rotate(-4deg)}
+.ticket .q{transition:color .4s}
+.ticket .q.bump{color:var(--ga-terra)}
+.after{padding:140px 56px 220px;background:var(--papel)}
+ .after h2{font:800 64px "Bricolage Grotesque";letter-spacing:-.03em}
+.after p{font:13px "Martian Mono";color:var(--suave);margin-top:16px}
+/* Teléfono: el recorrido sigue siendo un vuelo de cámara, pero cada objeto se encuadra para llenar el ancho, arriba, y el texto de la parada baja a una tarjeta fija. */
+@media (max-width:820px){
+  .volver{top:70px;left:20px}
+  .intro{padding:112px 20px 72px}
+  .intro .in{display:block}
+  .intro .top{flex-direction:column;align-items:flex-start;gap:18px;padding-bottom:28px;margin-bottom:32px}
+  .lock{gap:16px;flex-wrap:wrap}
+  .lock img{width:64px}
+  .lock .n{font-size:clamp(44px,14.5vw,72px)}
+  .lock .c{font-size:12px;margin-top:8px}
+  .ante{text-align:left}
+  .ante br{display:none}
+  .intro p.res{font-size:18px;max-width:none}
+  .vers{margin-top:40px}
+  .pin{height:1200vh}
+  .stick{height:100svh}
+  .fadeL{background:linear-gradient(180deg,var(--ga-lienzo) 0,var(--ga-lienzo) 112px,rgba(246,245,242,0) 130px),linear-gradient(0deg,var(--ga-lienzo) 0,var(--ga-lienzo) 232px,rgba(246,245,242,0) 258px)}
+  .chlab{left:20px;top:66px;font-size:11px}
+  .chlab b{font-size:26px;margin-top:4px}
+  .panel{left:20px;right:20px;top:auto;bottom:58px;width:auto;height:168px;transform:none}
+  .step code{font-size:11px}
+   .step h3{font-size:23px;margin:10px 0 8px}
+  .step p{font-size:14.5px;line-height:1.5}
+  .rail{left:20px;right:20px;bottom:14px;gap:5px}
+  .rail span{flex:1;height:3px;border-radius:2px;background:#ddd5ca;font-size:0}
+  .rail span.on{background:var(--ga-terra)}
+  .rail span.on::after{display:none}
+  .draft{left:20px;right:20px;bottom:26px;font-size:9.5px;line-height:1.4}
+  .shot .tag{display:none} /* la nota «capturas con datos de demostración» ya está fija abajo */
+  .ov-row{height:13%;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"a b g" "d d e";align-content:center;column-gap:22px;row-gap:6px;padding:0 20px 0 24px}
+  .ov-row span{position:static;transform:none;font-size:26px;white-space:normal}
+  .ov-row .a{grid-area:a}.ov-row .b{grid-area:b}.ov-row .d{grid-area:d}.ov-row .g{grid-area:g}
+  .ov-row .e{grid-area:e;text-align:right;font-weight:600}
+  .ov-row .c,.ov-row .f{display:none}
+  .code{width:430px}
+  .code pre{font-size:12px;line-height:1.7;padding:16px;white-space:pre-wrap}
+  .code .hl{margin:0 -16px;padding:0 16px}
+  .card{width:420px}
+  .c3,.c4,.write{width:440px}
+  .card .body{padding:16px}
+  .map{gap:10px}
+  .map .ls{flex:.8}
+  .map .ls div{font-size:12px;padding:8px 10px}
+  .map .arrow{font-size:18px}
+  .map .res{flex:1.2;font-size:12px;padding:12px}
+  th{font-size:10px;letter-spacing:0;padding:8px 5px}
+  td{font-size:12px;padding:8px 5px}
+  .write .body{grid-template-columns:1fr;gap:10px;padding:14px}
+   .write .table-label{margin-bottom:4px}
+  .ticket{display:none}
+  .after{padding:80px 20px 120px}
+   .after h2{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.step,.ov-ped div,.ov-row,.ticket .ln,.ticket .st,.lockic,td,tr{transition:none}}
+}
+</style>
+<script>
+import * as THREE from 'three';
+import {CSS3DRenderer,CSS3DObject} from 'three/addons/renderers/CSS3DRenderer.js';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const stick=document.getElementById('stick'),host=document.getElementById('css3d');
+const r=new CSS3DRenderer();host.appendChild(r.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,20000);
+const tpl=document.getElementById('tpl').content;
+const els=[...tpl.querySelectorAll('[data-st]')].map(e=>document.importNode(e,true));
+const ticketEl=document.importNode(tpl.getElementById('ticket'),true);
+const $=id=>document.getElementById(id);
+
+// estaciones: posición, giro y tamaño (px de mundo)
+const LAY=[[0,0,0,-.14],[1700,60,-420,.16],[3350,-30,-120,-.1],[5050,50,-460,.13],[6750,-20,-140,-.12],[8550,40,-420,.12],[10350,0,-80,-.1]];
+const st=els.map((e,i)=>{const o=new CSS3DObject(e);const [x,y,z,ry]=LAY[i];o.position.set(x,y,z);o.rotation.y=ry;scene.add(o);return o});
+const tk=new CSS3DObject(ticketEl);scene.add(tk);
+const mov=matchMedia('(max-width:820px)');
+const MT=128,MB=250; // franja libre en el teléfono (px): arriba el título, abajo la tarjeta de texto
+function frame(i){const o=st[i],ry=o.rotation.y,n=new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),rt=new THREE.Vector3(Math.cos(ry),0,-Math.sin(ry)),up=new THREE.Vector3(0,1,0);
+  const w=o.element.offsetWidth,h=o.element.offsetHeight,vh=2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+  if(mov.matches){ // la región de interés (data-f: centro y tamaño, en fracciones) llena el ancho y cae en la franja libre
+    const [cx,cy,fw,fh]=(o.element.dataset.f||'.5,.5,1,1').split(',').map(Number),rh=H-MT-MB;
+    const D=Math.max(fw*w/(vh*cam.aspect)*W/(W-24),fh*h/vh*H/rh),c=o.position.clone().addScaledVector(rt,(cx-.5)*w).addScaledVector(up,(.5-cy)*h);
+    const look=c.clone().addScaledVector(up,((MT+rh/2-H/2)/H)*D*vh);
+    return {cam:look.clone().addScaledVector(n,D),look,tk:c,ry}}
+  const D=Math.max(w/(.45*vh*cam.aspect),h/(.72*vh)),visW=D*vh*cam.aspect;
+  const look=o.position.clone().addScaledVector(rt,-.08*visW);
+  return {cam:look.clone().addScaledVector(n,D).addScaledVector(up,D*.05),look,
+    tk:o.position.clone().addScaledVector(rt,w/2+150).addScaledVector(up,-h*.08).addScaledVector(n,120),ry}}
+let F,CC,LC,TC;
+function build(){F=st.map((_,i)=>frame(i));CC=new THREE.CatmullRomCurve3(F.map(f=>f.cam),false,'centripetal');LC=new THREE.CatmullRomCurve3(F.map(f=>f.look),false,'centripetal');TC=new THREE.CatmullRomCurve3(F.map(f=>f.tk),false,'centripetal')}
+
+r.setSize(innerWidth,innerHeight);r.render(scene,cam); // los objetos deben estar en el DOM para medirlos
+let W=0,H=0;function size(){W=stick.clientWidth;H=stick.clientHeight;r.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();build()}
+addEventListener('resize',size);size();
+
+const N=st.length,pin=$('ga'),steps=[...document.querySelectorAll('.step')],rail=[...document.querySelectorAll('#rail span')];
+const cl=x=>Math.min(1,Math.max(0,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+let sTarget=0,sNow=0,cur=-1;
+// cada parada: 42% viaje, 58% pausa
+function target(){const rc=pin.getBoundingClientRect(),p=cl(-rc.top/(rc.height-H)),u=Math.min(N-1e-4,p*N),k=Math.floor(u),f=u-k;
+  const tr=k===0?1:ease(cl(f/.42));return {s:k-1+tr,k,hold:cl((f-.42)/.58)}}
+const v=new THREE.Vector3(),L=new THREE.Vector3(),T=new THREE.Vector3();
+function tick(){requestAnimationFrame(tick);
+  const t=target();sTarget=Math.max(0,t.s);sNow+=(sTarget-sNow)*(RM?1:.085);
+  const q=sNow/(N-1);CC.getPoint(q,v);LC.getPoint(q,L);cam.position.copy(v);cam.lookAt(L);
+  TC.getPoint(q,T);tk.position.copy(T);const a=Math.floor(sNow),b=Math.min(N-1,a+1),fr=sNow-a;tk.rotation.y=THREE.MathUtils.lerp(F[a].ry,F[b].ry,fr)+.18;tk.rotation.z=.04*Math.sin(sNow*Math.PI);
+  st.forEach((o,i)=>{o.element.style.opacity=(1-Math.min(1,Math.abs(sNow-i))*.55).toFixed(3)});
+  if(t.k!==cur){cur=t.k;steps.forEach((s,i)=>s.classList.toggle('on',i===cur));rail.forEach((s,i)=>s.classList.toggle('on',i===cur))}
+  story(t.k,t.hold);
+  r.render(scene,cam)}
+// lo que pasa dentro de cada parada
+r.render(scene,cam); // monta los objetos en el DOM antes de buscarlos
+const ped=[...$('ped').children];
+function story(k,h){
+  const lines=k>0?3:Math.floor(h*4);ped.forEach((d,i)=>d.classList.toggle('in',i<lines));$('badge').textContent=Math.min(3,lines);
+  ['hl1','hl2'].forEach((id,i)=>$(id).style.background=k===1&&h>i*.4?'rgba(226,112,58,.22)':'transparent');
+  const merged=k>3||(k===3&&h>.45);$('ln2').classList.toggle('gone',merged);$('q1').textContent=merged?'×2':'×1';$('q1').classList.toggle('bump',merged&&k===3);$('m4').textContent=merged?'2':'1';
+  const cls=[...$('cl').children];cls[1].style.transform=merged?'translateY(-44px)':'';cls[1].style.opacity=merged?.25:1;
+  $('r4').classList.toggle('lk',k===4&&h>.15);$('r9').classList.toggle('lk',k===4&&h>.4);
+  $('v4').textContent=k>=4&&h>.6||k>4?'no valida':'—';$('v9').innerHTML=k>=4&&h>.75||k>4?'<span class="ok">6 ≥ 1 ✓</span>':'—';
+  ['w1','w2','w3','w4'].forEach((id,i)=>$(id).classList.toggle('hid',!(k>5||(k===5&&h>.1+i*.15))));
+  $('stk').textContent=k>5||(k===5&&h>.8)?'5':'6';
+  ticketEl.classList.toggle('stamped',k>5||(k===5&&h>.35));$('tk-id').textContent=k>5||(k===5&&h>.35)?'#1002':'sin guardar';
+  $('vrow').classList.toggle('in',k===6&&h>.2)}
+// menú claro sobre la portada oscura de la marca
+requestAnimationFrame(tick);
+</script>
+</Base>

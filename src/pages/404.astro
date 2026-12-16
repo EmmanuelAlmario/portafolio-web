@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página no encontrada · Emanuel Almario" description="Esta página no existe.">
+  <main class="nf">
+    <p class="k">404</p>
+    <h1>Esta página no existe.</h1>
+    <a href="/">Volver al inicio →</a>
+  </main>
+</Base>
+
+<style>
+.nf{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:18px;padding:0 max(24px,8vw);background:#15110a;color:var(--papel)}
+.k{font:600 14px "Martian Mono";letter-spacing:.12em;color:#fb2b4a}
+h1{font:800 clamp(44px,9vw,120px)/.95 "Bricolage Grotesque";letter-spacing:-.04em}
+a{font:500 16px "Martian Mono";color:#fb2b4a;text-decoration:none;border-bottom:1.5px solid #fb2b4a;padding-bottom:3px}
+a:hover,a:focus-visible{color:var(--papel)}
+</style>

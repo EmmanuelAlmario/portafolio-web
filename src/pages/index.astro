@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Inicio from '../components/secciones/Inicio.astro';
+import Proyectos from '../components/secciones/Proyectos.astro';
+import Stack from '../components/secciones/Stack.astro';
+import SobreMi from '../components/secciones/SobreMi.astro';
+import Contacto from '../components/secciones/Contacto.astro';
+---
+<Base title="Emanuel Almario · Desarrollador backend" description="Portafolio de Emanuel Almario, desarrollador backend con Java y Spring Boot.">
+  <main>
+    <Inicio />
+    <div class="sheet">
+      <Proyectos />
+      <Stack />
+      <SobreMi />
+      <Contacto />
+    </div>
+  </main>
+</Base>

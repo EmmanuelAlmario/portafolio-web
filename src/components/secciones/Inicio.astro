@@ -1,0 +1,298 @@
+---
+// Inicio: el nombre, lo que hago ahora y los dos proyectos, sobre tinta coral simulada en la GPU
+// (src/scripts/fluido.ts). El nombre, el texto y las tarjetas son paredes que la tinta rodea.
+---
+
+<section class="hero" id="inicio" data-dark>
+    <div class="dl">
+        <canvas id="fluido" aria-hidden="true"></canvas>
+    </div>
+    <h1 class="name" id="name" aria-label="Emanuel Almario">
+        <span id="cara">
+            <span class="line" data-text="Emanuel">{[..."Emanuel"].map((c) => <span class="l" aria-hidden="true">{c}</span>)}</span>
+            <span class="line" data-text="Almario">{[..."Almario"].map((c) => <span class="l" aria-hidden="true">{c}</span>)}</span>
+        </span>
+    </h1>
+    <p class="rol">Desarrollador <em>backend junior</em></p>
+    <p class="stack">Java · Spring Boot · SQL</p>
+    <div class="txt">
+        <p>
+            Disfruto desarrollar sistemas para resolver problemas de operación y gestión.
+            Me interesan especialmente el diseño de bases de datos, el backend y la
+            consistencia de la información.
+        </p>
+        <nav class="actions" aria-label="Acciones principales">
+            <a href="#proyectos">Ver proyectos ↓</a>
+            <a href="https://github.com/EmmanuelAlmario" target="_blank" rel="noreferrer">
+                GitHub
+            </a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </div>
+    <aside class="idx-r">
+        <h2>Proyectos</h2>
+        <a href="/proyectos/gordo-arepa">
+            <span>V3 · NO DESPLEGADA</span>
+            <b>GArepas Management</b>
+            <p>
+                Migración asistida por IA que conserva los flujos de ventas,
+                inventario, producción y caja.
+            </p>
+            <small class="tech">TypeScript · Next.js · PostgreSQL</small>
+            <i aria-hidden="true">↗</i>
+        </a>
+        <a href="/proyectos/sincruce">
+            <span>PILOTO · EN PRUEBAS</span>
+            <b>sincruce</b>
+            <p>
+                Combina horarios y detecta conflictos para facilitar la
+                planeación académica.
+            </p>
+            <small class="tech">Algoritmos · Procesamiento de datos</small>
+            <i aria-hidden="true">↗</i>
+        </a>
+    </aside>
+</section>
+
+<style is:global>
+    .hero {
+        position: sticky;
+        top: 0;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 72px 56px;
+        color: #fffbf3;
+        .dl {
+            position: absolute;
+            inset: 0;
+            background: #15110a;
+        }
+        #fluido {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .name,
+        .rol,
+        .stack,
+        .txt {
+            position: relative;
+            z-index: 3;
+        }
+        /* Las letras conservan la máscara del fluido; solo la luz coral se mueve. */
+        .name {
+            font-size: clamp(64px, 9vw, 150px);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            user-select: none;
+        }
+        .name .line {
+            display: block;
+            position: relative;
+            width: fit-content;
+            white-space: nowrap;
+        }
+        .name .l {
+            display: inline-block;
+            font-weight: 700;
+            font-variation-settings: "wdth" 100;
+        }
+        .name .line::after {
+            content: attr(data-text);
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            font-weight: 700;
+            font-variation-settings: "wdth" 100;
+            color: transparent;
+            background: linear-gradient(110deg, transparent 36%, #fb2b4a 50%, transparent 64%) 100% 0 / 250% 100%;
+            background-clip: text;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .name .line::after {
+                animation: name-shine 6s linear 1.2s infinite;
+            }
+            .name .line + .line::after {
+                animation-delay: 1.5s;
+            }
+        }
+        .rol {
+            font: 500 clamp(20px, 2vw, 26px) "Bricolage Grotesque";
+            margin: 14px 0 0;
+        }
+        .rol em {
+            font-style: normal;
+            color: #fb2b4a;
+        }
+        .stack {
+            position: relative;
+            z-index: 3;
+            margin: 8px 0 0;
+            font: 12px "Martian Mono";
+            color: #b9b1a4;
+        }
+        /* el ancho del texto deja sitio al panel de proyectos, que ocupa min(40vw,520px) a la derecha */
+        .txt {
+            margin-top: 40px;
+            max-width: min(560px, calc(100vw - 208px - min(40vw, 520px)));
+            position: relative;
+            z-index: 3;
+        }
+        .txt p {
+            margin: 0;
+            color: #e8e2d8;
+            font: 16px/1.7 Inter;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 26px;
+            font: 12px "Martian Mono";
+        }
+        .actions a {
+            color: #fb2b4a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .idx-r {
+            position: absolute;
+            right: 56px;
+            top: 50%;
+            translate: 0 -50%;
+            width: min(40vw, 520px);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .idx-r h2 {
+            font: 600 12px "Martian Mono";
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #b9b1a4;
+        }
+        .idx-r a {
+            display: block;
+            padding: 20px 22px;
+            border: 1px solid #3a342d;
+            border-radius: 14px;
+            background: rgba(21, 17, 10, 0.55);
+            backdrop-filter: blur(6px);
+            color: #fffbf3;
+            text-decoration: none;
+            transition:
+                border-color 0.3s,
+                transform 0.3s;
+        }
+        .idx-r a:hover,
+        .idx-r a:focus-visible {
+            border-color: #fb2b4a;
+            transform: translateX(-6px);
+        }
+        .idx-r span {
+            font: 11px "Martian Mono";
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #fb2b4a;
+        }
+        .idx-r b {
+            display: block;
+            font: 700 28px "Bricolage Grotesque";
+            margin: 8px 0 6px;
+        }
+        .idx-r p {
+            font: 15px/1.5 Inter;
+            color: #b9b1a4;
+        }
+        .idx-r .tech {
+            display: block;
+            margin-top: 12px;
+            font: 11px "Martian Mono";
+            color: #e8e2d8;
+        }
+        .idx-r i {
+            display: block;
+            margin-top: 14px;
+            font: normal 20px "Martian Mono";
+            color: #fb2b4a;
+        }
+    }
+    @media (max-width: 820px) {
+        .hero {
+            position: relative;
+            padding: 72px 24px 48px;
+        }
+        .hero .txt {
+            max-width: none;
+            margin-top: 32px;
+        }
+        .hero .idx-r {
+            position: static;
+            translate: none;
+            width: auto;
+            margin-top: 28px;
+            gap: 10px;
+        }
+        .hero .idx-r h2 {
+            display: none;
+        }
+        .hero .idx-r a {
+            padding: 14px 16px;
+        }
+        .hero .idx-r a:hover,
+        .hero .idx-r a:focus-visible {
+            transform: none;
+        }
+        .hero .idx-r b {
+            font-size: 22px;
+            margin: 4px 0 2px;
+        }
+        .hero .idx-r p {
+            font-size: 13px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .hero .idx-r a {
+            transition: none;
+        }
+    }
+</style>
+
+<style is:global>
+    @keyframes name-shine {
+        0%, 78% { background-position: 100% 0; }
+        96%, 100% { background-position: 0 0; }
+    }
+</style>
+
+<script>
+    import { iniciarVelo } from "../../scripts/velo";
+    import { iniciarFluido } from "../../scripts/fluido";
+    import { coreografiar } from "../../scripts/coreografia";
+    const hero = document.getElementById("inicio")!;
+    const lienzo = document.getElementById("fluido") as HTMLCanvasElement;
+    const fluido = iniciarFluido(lienzo, hero);
+    if (fluido) coreografiar(fluido, hero, document.getElementById("name")!);
+    else iniciarVelo(lienzo, hero); // sin texturas de punto flotante: quedan las cortinas de antes
+
+    // el nombre y el rol suben y se atenúan mientras la hoja clara tapa el Inicio
+    const sube = [
+        ...document.querySelectorAll<HTMLElement>(".hero .name,.hero .rol"),
+    ];
+    const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const upd = () => {
+        const p = Math.min(1, scrollY / innerHeight);
+        sube.forEach((x) => {
+            x.style.translate = `0 ${-p * 80}px`;
+            x.style.opacity = String(1 - p * 0.6);
+        });
+    };
+    if (!movimientoReducido) {
+        addEventListener("scroll", upd, { passive: true });
+        upd();
+    }
+</script>

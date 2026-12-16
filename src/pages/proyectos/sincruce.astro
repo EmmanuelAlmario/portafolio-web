@@ -1,0 +1,459 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="sincruce · Emanuel Almario" description="Generador de horarios para estudiantes del Tecnológico Comfenalco: el problema y la propuesta.">
+<script is:inline src="/data/sincruce.js"></script>
+<main class="s-sc">
+<a class="volver" href="/#proyectos">← Proyectos</a>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="logo" viewBox="0 0 64 64"><rect x="4" y="4" width="26" height="26" rx="7" fill="var(--lg,#2F257F)"/><rect x="34" y="4" width="26" height="26" rx="7" fill="var(--lg,#2F257F)"/><rect x="4" y="34" width="26" height="26" rx="7" fill="var(--lg,#2F257F)"/><rect x="34" y="34" width="26" height="26" rx="7" fill="#00B3DE"/></symbol>
+  <symbol id="cur" viewBox="0 0 22 22"><path d="M3 2l15 9-6.5 1.6L8.6 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<section class="intro" id="intro" data-dark aria-labelledby="sc-t"><div class="in">
+  <div>
+    <span class="pill"><i></i>PROYECTO · EN PRUEBA E INVESTIGACIÓN</span>
+    <div class="lock" style="--lg:#fff"><svg aria-hidden="true"><use href="#logo"/></svg><h1 class="n" id="sc-t">sincruce</h1></div>
+    <p class="sub">Generador de horarios para estudiantes del Tecnológico Comfenalco</p>
+    <p class="res">Cada semestre, armar el horario es abrir PDFs y cruzar bloques de memoria. sincruce combina los grupos de todos los cursos y propone el mejor horario según lo que pidas.</p>
+    <p class="estado">Está en fase de piloto: todavía no se sabe qué cambios o añadidos harán falta; los datos del piloto guiarán esas decisiones.</p>
+    <a class="probar" href="https://web-fxj5.vercel.app/" target="_blank" rel="noopener">Probar el piloto<span class="sr"> (se abre en otra pestaña)</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    <div class="fase" aria-label="Avance del proyecto">
+      <div class="tr"><b></b><i class="d" style="left:0"></i><i class="d" style="left:50%"></i><i class="a" style="left:100%"></i></div>
+      <div class="lb"><span>Problema<small>con datos reales</small></span><span>Piloto<small>en línea</small></span><span>Prueba e investigación<small>ahora</small></span></div>
+    </div>
+  </div>
+  <div class="prev3d" aria-hidden="true"><div class="mock" id="mock"></div></div>
+</div></section>
+
+<section class="p1" id="p1" data-dark aria-label="Cómo se arma el horario hoy">
+  <div class="st">
+     <div class="lab">ASÍ SE ARMA HOY<h2>Un PDF por carrera, y tu memoria.</h2></div>
+    <div class="caps">
+       <div class="cp on"><em>pestaña 1</em><h3>Encontrar tu programa.</h3><p>La página de horarios de la universidad tiene un botón por programa. El de Desarrollo de Software está entre los de Ingeniería.</p></div>
+       <div class="cp"><em>pestaña 2</em><h3>El botón abre un Drive.</h3><p>No es un horario: es una carpeta compartida con PDFs. El tuyo es HORARIO TDSOF_2026_2.pdf.</p></div>
+       <div class="cp"><em>página 6 de 32</em><h3>Buscar tu curso entre 31.</h3><p>Una página por curso. Segundo semestre, curso 147: seis materias, casi todas repartidas en dos días.</p></div>
+       <div class="cp"><em>página 2 de 32</em><h3>Lo que debes está en otra página.</h3><p>Precálculo es de primer semestre: toca saltar al curso 142. Y la página ni siquiera tiene el mismo formato.</p></div>
+       <div class="cp"><em>4 páginas · 8 bloques</em><h3>Y cruzarlo todo de memoria.</h3><p>Cada grupo de día de Precálculo choca con algo. El único que encaja es de noche. Y eso, para una sola materia.</p></div>
+    </div>
+    <div class="view"><div class="track" id="track">
+
+      <div class="pnl"><div><div class="obj win" style="width:680px"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="tabs"><span class="on">Estudiantes - Horarios</span></div></div>
+        <div class="addr"><span>tecnologicocomfenalco.edu.co/horarios-estudiantes-tecnologicocomfenalco/</span></div>
+        <div class="shot cr" style="--ox:.725;--oy:.76;--z:1.8;--sh:.84;--ar:1.735"><div class="zm"><img src="/img/sc/uni.png" alt="Página real de horarios: botones por programa de la Facultad de Ingeniería"><div class="ring" style="left:55.3%;top:79.4%;width:44.2%;height:9.6%"></div><svg class="cursor" style="left:78%;top:85%"><use href="#cur"/></svg></div></div></div>
+        <span class="src">captura real · 2026-12-11</span></div></div>
+
+      <div class="pnl"><div><div class="obj win" style="width:860px"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="tabs"><span>Estudiantes - Horarios</span><span class="on">Tecnología Desarrollo de Software</span></div></div>
+        <div class="addr"><span>drive.google.com/drive/folders/…</span></div>
+        <div class="shot cr" style="--ox:.2;--oy:.75;--z:2.5;--sh:1.25;--ar:3.98"><div class="zm"><img src="/img/sc/drive.png" alt="Carpeta real de Drive con HORARIO TDSOF_2026_2.pdf"><div class="ring" style="left:1%;top:76%;width:98%;height:17%"></div><svg class="cursor" style="left:21%;top:84%"><use href="#cur"/></svg></div></div></div>
+        <span class="src">captura real · 2026-12-11</span></div></div>
+
+      <div class="pnl"><div><div class="obj win vw" style="width:780px"><div class="tool"><b>HORARIO TDSOF_2026_2.pdf</b><span class="pg"><span>6</span>/ 32</span><span>100 %</span></div>
+        <div class="bd"><div class="thumbs" id="th6"></div><div class="page"><div class="shot"><img src="/img/sc/pdf147.png" alt="Página 6 del PDF: curso 147"><div class="ring" style="left:.3%;top:31.4%;width:97%;height:4.2%"></div><span class="mark" style="right:-4px;top:24%">tu curso</span></div></div></div></div>
+        <span class="src">página real del PDF · sin metadatos</span></div></div>
+
+      <div class="pnl"><div><div class="obj win vw" style="width:780px"><div class="tool"><b>HORARIO TDSOF_2026_2.pdf</b><span class="pg"><span>2</span>/ 32</span><span>100 %</span></div>
+        <div class="bd"><div class="thumbs" id="th2"></div><div class="page"><div class="shot"><img src="/img/sc/pdf142.png" alt="Página 2 del PDF: curso 142 con Precálculo"><div class="ring" style="left:9.6%;top:37.6%;width:15.4%;height:11.4%"></div><div class="ring" style="left:38.6%;top:79.2%;width:17.8%;height:12.6%"></div><span class="mark" style="left:26%;top:30%">lun 07:00–08:30</span><span class="mark" style="left:57.5%;top:93%">mié 10:45–12:15</span></div></div></div></div>
+        <span class="src">página real del PDF · sin metadatos</span></div></div>
+
+      <div class="pnl"><div><div class="obj win mine" style="width:860px"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="tabs"><span>pág. 6</span><span>pág. 2</span><span>pág. 3</span><span>pág. 4</span><span class="on">mi semana</span></div></div>
+        <div class="bd"><div class="wkb" id="mine"></div>
+           <div class="tries" id="tries"><div class="tries-title">PRECÁLCULO: PROBAR GRUPOS</div>
+            <div><i>✕</i><span>Curso 142<small>choca el miércoles con la Electiva</small></span></div>
+            <div><i>✕</i><span>Curso 143<small>choca el martes con Física</small></span></div>
+            <div><i>✕</i><span>Curso 145<small>choca el jueves con Cultura y deporte</small></span></div>
+            <div><i class="n">!</i><span>Curso 146<small>no choca, pero es de noche</small></span></div>
+            <span class="sum">4 páginas abiertas<br>8 bloques cruzados a mano</span></div></div></div>
+        <span class="src">datos reales del PDF, redibujados</span></div></div>
+    </div></div>
+    <div class="rail" id="rail"><span class="on">Página de horarios</span><span>Carpeta</span><span>Tu curso</span><span>Otro semestre</span><span>Cruzar</span></div>
+  </div>
+</section>
+
+<section class="p2" id="p2" aria-label="Lo que propone sincruce">
+  <div class="st">
+     <div class="lab">LO QUE PROPONE SINCRUCE<h2>Dile qué quieres. Él combina.</h2></div>
+    <div class="txt">
+       <div class="step on"><code>sin choques · siempre</code><h3>Todas las combinaciones posibles.</h3><p>Cada materia de tu semestre tiene 7 grupos, uno por curso; Precálculo tiene 4. sincruce los cruza todos y descarta los que chocan.</p></div>
+       <div class="step"><code>jornada: de día</code><h3>Fuera la noche.</h3><p>Se van los horarios con alguna clase después de las 18:00.</p></div>
+       <div class="step"><code>días libres ≥ 1</code><h3>Un día entre semana sin clase.</h3><p>Solo quedan los que te dejan un día de lunes a viernes libre.</p></div>
+       <div class="step"><code>ordenar</code><h3>Los tres mejores, con su porqué.</h3><p>Primero, quedarte con más materias en tu curso. Después, menos horas muertas entre clases.</p></div>
+    </div>
+    <div class="app" id="app">
+      <aside class="side">
+        <div class="lk"><svg aria-hidden="true"><use href="#logo"/></svg>sincruce</div>
+         <div><div class="side-title">MATERIAS</div><div class="mat"><span>Cálculo dif.</span><span>Cultura y dep.</span><span>Electiva</span><span>Física mec.</span><span>Programación I</span><span>Álgebra lineal</span><span class="pre">Precálculo</span></div></div>
+         <div><div class="side-title">REGLAS Y PREFERENCIAS</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="f lock"><span>Sin choques</span><span class="tg"></span></div>
+            <div class="f" id="f1"><span>Jornada<br><b>de día</b></span><span class="tg"></span></div>
+            <div class="f" id="f2"><span>Días libres<br><b>al menos 1</b></span><span class="tg"></span></div>
+            <div class="f" id="f3"><span>Priorizar<br><b>mi curso, menos huecos</b></span><span class="tg"></span></div>
+          </div></div>
+      </aside>
+      <div class="main">
+        <div class="mh"><div class="cnt" aria-live="polite"><span id="cnt">60 006</span><small id="cnt-l">horarios sin choques</small></div>
+          <div class="leg"><span><i style="background:#ECEAF7;border:1px solid #D9D5F0"></i>en tu curso (147)</span><span><i style="background:#00B3DE"></i>de otro curso</span><span><i style="background:#2F257F"></i>Precálculo</span></div></div>
+        <div class="stage" id="stage"><div class="top3" id="top3"></div></div>
+      </div>
+    </div>
+    <p class="nota">Conteos calculados con un prototipo de prueba sobre el PDF del ciclo 2663 · el producto final aún no existe.</p>
+  </div>
+</section>
+
+<section class="after"><h2>Otro proyecto</h2><p><a href="/proyectos/gordo-arepa">← GArepas Management · construido</a> &nbsp;·&nbsp; <a href="/#proyectos">Volver a Proyectos</a></p></section>
+</main>
+<style is:global>
+@keyframes cae{to{opacity:1;transform:none}}
+.s-sc{
+.volver{position:absolute;top:86px;left:56px;z-index:5;color:#fff!important;font:600 13px "Martian Mono";color:inherit;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.intro{view-transition-name:sc}
+&{
+  --papel-sitio:#fffbf3;--tinta-sitio:#15110a;--suave-sitio:#48423b;
+  
+  --in:#2F257F;--in2:#C9C5EE;--ci:#00B3DE;--ci2:#5FD6F2;--ci-ink:#0B2A3D;--ch:#C00D0E;--ch2:#FF6B6B;--ch-bg:#FBE7E7;--bl:#ECEAF7;--bl-line:#D9D5F0;--pa:#F6F7FB;--so:#5A6488;--li:#DDE2EF;--ok:#fb2b4a;--ok-bg:#fde6e9;
+  
+  --noche:#0F1433;--noche-so:#A9B0D0;--noche-li:#2A3166;
+  --ui:#FFFFFF;--ui-ink:#1E2233;--ui-so:#646A80;--ui-li:#E3E5EC;--ui-bg:#F4F5F8;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+&{background:var(--papel-sitio);color:var(--tinta-sitio);font-family:Poppins,system-ui,sans-serif}
+.prev{padding:120px 56px 80px;font:12px "Martian Mono";color:var(--suave-sitio)}
+.intro{background:var(--in);color:#fff;padding:150px 56px 140px;position:relative;overflow:hidden}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 75% at 82% 45%,rgba(0,179,222,.24),transparent 70%);pointer-events:none}
+.intro .in{position:relative;max-width:1480px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font:600 12px Poppins;letter-spacing:.12em;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ci2);box-shadow:0 0 0 4px rgba(95,214,242,.25)}
+.lock{display:flex;gap:22px;align-items:center;margin:30px 0 18px}
+.lock svg{width:84px;height:84px;flex:none}
+.lock .n{font:600 92px/.9 Poppins;letter-spacing:-.045em}
+.sub{font:500 15px Poppins;color:var(--in2)}
+.res{font:400 20px/1.6 Poppins;max-width:36ch;margin-top:26px}
+.wc{font:11px "Martian Mono";color:var(--in2);margin-top:14px}
+.fase{margin-top:40px;max-width:500px}
+.fase .tr{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+.fase .tr b{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:4px;background:var(--ci2)}
+.fase .tr i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--in);border:2px solid rgba(255,255,255,.4)}
+.fase .tr i.d{background:var(--ci2);border-color:var(--ci2)}
+.fase .tr i.a{background:#fff;border-color:var(--ci2);box-shadow:0 0 0 5px rgba(95,214,242,.3)}
+.fase .lb{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;font:600 14px Poppins}
+.fase .lb span:nth-child(2){text-align:center}
+.fase .lb span:nth-child(3){text-align:right}
+.estado{font:500 15px/1.6 Poppins;max-width:44ch;margin-top:18px;color:var(--ci2)}
+.probar{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 20px;border-radius:999px;background:var(--ci2);color:var(--in);font:600 15px Poppins;text-decoration:none}
+.probar:hover{background:#fff}
+.probar:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.probar svg{width:16px;height:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fase .lb small{display:block;font:400 12px Poppins;color:var(--in2)}
+.prev3d{perspective:1600px}
+.mock{background:#fff;color:var(--in);border-radius:18px;padding:18px;box-shadow:0 60px 100px -40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transform:rotateY(-12deg) rotateX(5deg);transform-origin:30% 50%}
+.mock .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mock .hd b{display:flex;align-items:center;gap:8px;font:600 16px Poppins;letter-spacing:-.03em}
+.mock .hd b svg{width:22px;height:22px}
+.mock .hd span{font:600 11px Poppins;color:var(--ok);background:var(--ok-bg);padding:4px 10px;border-radius:6px}
+.mock .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mock .chips span{font:500 11px Poppins;padding:5px 10px;border-radius:999px;background:#F0FBFE;border:1px solid var(--ci);color:var(--in)}
+.mock .wk{--hc:38px;--cg:4px;--df:10px;--bf:9.5px;--sf:8.5px;--bp:4px 5px;--br:5px}
+.mock .wk .b{opacity:0;transform:translateY(-28px)}
+.play .mock .wk .b{animation:cae .7s var(--ease) forwards;animation-delay:var(--dl)}
+.p1{height:660vh;position:relative;background:var(--noche);color:#fff}
+.st{position:sticky;top:0;height:100vh;overflow:hidden}
+.p1 .st{background:radial-gradient(65% 70% at 66% 54%,#232C6E 0,var(--noche) 72%)}
+.lab{position:absolute;left:56px;top:96px;z-index:4;font:600 12px Poppins;letter-spacing:.14em;color:var(--noche-so)}
+ .lab h2{display:table;font:700 40px/1.05 "Bricolage Grotesque";letter-spacing:-.03em;color:#fff;margin-top:8px;padding:12px 16px;background:var(--in);border-radius:10px;box-shadow:0 10px 28px -18px rgba(15,20,51,.55)}
+.p1 .lab{width:calc(min(330px,23vw) + 16px)}
+.p1 .lab b{font-size:clamp(28px,2.8vw,40px)}
+.p2 .lab{color:var(--so)}
+.p2 .lab b{color:var(--in)}
+.caps{position:absolute;left:56px;top:50%;width:min(330px,23vw);transform:translateY(-22%);z-index:4}
+.cp{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cp.on{opacity:1;transform:none}
+.cp em{font:600 12px "Martian Mono";font-style:normal;color:var(--ch2)}
+ .cp h3{font:600 28px/1.15 Poppins;letter-spacing:-.02em;margin:12px 0}
+.cp p{font:400 16px/1.6 Poppins;color:var(--noche-so)}
+.view{position:absolute;left:calc(56px + min(330px,23vw) + 32px);right:0;top:0;bottom:0;perspective:1800px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,#000 80px);mask:linear-gradient(90deg,transparent 0,#000 80px)}
+.track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;will-change:transform}
+.pnl{flex:none;width:var(--pw);height:100%;display:flex;align-items:center;justify-content:center;padding:24px 0 104px}
+.pnl>div{zoom:var(--fit,1)}
+.obj{will-change:transform,opacity}
+.win{background:var(--ui);color:var(--ui-ink);border-radius:14px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.07)}
+.chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--ui-bg);border-bottom:1px solid var(--ui-li)}
+.chrome .dots{display:flex;gap:6px}
+.chrome .dots i{width:10px;height:10px;border-radius:50%;background:#D3D6DE}
+.tabs{display:flex;gap:4px;margin-left:12px;overflow:hidden}
+.tabs span{font:500 11.5px Poppins;color:var(--ui-so);padding:6px 12px;border-radius:8px 8px 0 0;white-space:nowrap}
+.tabs span.on{background:#fff;color:var(--ui-ink);box-shadow:0 -1px 0 var(--ui-li)}
+.addr{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--ui-li);font:11.5px "Martian Mono";color:var(--ui-so)}
+.addr span{flex:1;background:var(--ui-bg);border-radius:8px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{position:relative;line-height:0}
+.zm{position:relative}
+.shot img{width:100%;display:block}
+.ring{position:absolute;border:2.5px solid var(--ch);border-radius:8px;box-shadow:0 0 0 4px rgba(192,13,14,.15)}
+.mark{position:absolute;z-index:5;font:600 11px "Martian Mono";line-height:1.3;color:#fff;background:var(--ch);padding:5px 9px;border-radius:6px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(192,13,14,.7)}
+.cursor{position:absolute;width:22px;height:22px;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.src{display:block;font:10.5px "Martian Mono";color:var(--noche-so);margin-top:12px;text-align:center}
+.vw .tool{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#2B2E38;color:#E8E9EE;font:12px Poppins}
+.vw .tool .pg{font:12px "Martian Mono";display:flex;align-items:center;gap:8px}
+.vw .tool .pg span{background:#40444F;border-radius:5px;padding:3px 8px}
+.vw .bd{display:grid;grid-template-columns:78px 1fr;background:#DADCE2}
+.thumbs{background:#CDD0D8;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.thumbs div{background:#fff;height:46px;border-radius:2px;position:relative;font:8.5px "Martian Mono";color:var(--ui-so);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.thumbs div::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:20px;background:repeating-linear-gradient(#E3E4EA 0 2px,transparent 2px 5px)}
+.thumbs div.on{outline:2.5px solid #3B6BF5;outline-offset:1px}
+.vw .page{padding:16px;display:flex;justify-content:center;align-items:center}
+.vw .page .shot{box-shadow:0 2px 8px rgba(0,0,0,.18);border:10px solid #fff}
+.wk{display:grid;grid-template-columns:var(--hc,36px) repeat(6,1fr);column-gap:var(--cg,4px)}
+.wk .d{font:600 var(--df,9.5px) Poppins;color:var(--ui-so);text-align:center;padding:4px 0 6px;letter-spacing:.04em}
+.wk .hr{position:relative}
+.wk .hr span{position:absolute;right:6px;font:9px "Martian Mono";color:var(--ui-so);transform:translateY(-50%)}
+.wk .col{position:relative;border-left:1px solid var(--cl,#E8E9EE)}
+.wk .b{position:absolute;left:2px;right:2px;overflow:hidden;border-radius:var(--br,3px);padding:var(--bp,3px 4px);font:500 var(--bf,8.5px)/1.2 Poppins}
+.wk .b small{display:block;font:var(--sf,8px) "Martian Mono";opacity:.85;margin-top:2px}
+.wk .b.l{right:calc(50% + 1px)}
+.wk .b.r{left:calc(50% + 1px)}
+.wk .b.x{outline:2px solid var(--ch);outline-offset:1px;z-index:2}
+.wk .ov{position:absolute;left:-5px;width:4px;background:var(--ch);border-radius:2px;z-index:3}
+.wk .b.m147{background:var(--bl);border:1px solid var(--bl-line);color:var(--in)}
+.wk .b.mov{background:var(--ci);color:var(--ci-ink)}
+.wk .b.pre{background:var(--in);color:#fff}
+.mine .bd{display:grid;grid-template-columns:1fr 250px}
+.mine .wkb{padding:16px 18px}
+ .mine .wkb .week-title{font:600 14px Poppins;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+ .mine .wkb .week-title span{font:600 11px Poppins;color:var(--ch);background:var(--ch-bg);padding:4px 9px;border-radius:6px}
+.mine .wk{--hc:38px;--bf:9.5px;--sf:8.5px;--bp:4px 5px;--br:4px}
+.mine .wk .b{background:var(--ui-bg);border:1px solid var(--ui-li);color:var(--ui-ink)}
+.mine .wk .b.pre{background:var(--in);border-color:var(--in);color:#fff}
+.tries{border-left:1px solid var(--ui-li);background:#FAFAFC;padding:16px}
+ .tries-title{font:600 11px Poppins;letter-spacing:.08em;color:var(--ui-so);margin-bottom:10px}
+.tries div{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--ui-li);font:500 13px Poppins;opacity:0;transform:translateX(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.tries div.in{opacity:1;transform:none}
+.tries div small{display:block;font:400 11.5px Poppins;color:var(--ui-so)}
+.tries i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 11px Poppins;font-style:normal;color:#fff;background:var(--ch)}
+.tries i.n{background:#8A90A6}
+.tries .sum{display:block;margin-top:12px;font:12px/1.5 "Martian Mono";color:var(--ch)}
+.rail{position:absolute;left:calc(56px + min(330px,23vw) + 32px);right:56px;bottom:36px;z-index:4;display:flex;justify-content:space-between;font:500 12px Poppins;color:var(--noche-so)}
+.rail::before,.rail::after{content:"";position:absolute;left:0;top:-14px;height:2px}
+.rail::before{right:0;background:var(--noche-li)}
+.rail::after{width:calc(var(--rp,0)*100%);background:var(--ch2)}
+.rail span{position:relative;transition:color .4s}
+.rail span::before{content:"";position:absolute;left:0;top:-19px;width:12px;height:12px;border-radius:50%;background:var(--noche);border:2px solid var(--noche-li);transition:background .4s,border-color .4s}
+.rail span.on,.rail span.done{color:#fff}
+.rail span.on::before,.rail span.done::before{background:var(--ch2);border-color:var(--ch2)}
+.rail span:last-child::before{left:auto;right:0}
+.p2{height:700vh;position:relative;background:var(--pa);margin-top:-100vh;z-index:5;border-radius:28px 28px 0 0;box-shadow:0 -40px 80px -30px rgba(0,0,0,.6)}
+.p2 .st{border-radius:28px 28px 0 0}
+.txt{position:absolute;left:56px;top:50%;transform:translateY(-30%);width:min(360px,25vw);z-index:4}
+.step{position:absolute;top:0;left:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.step.on{opacity:1;transform:none}
+.step code{font:12px "Martian Mono";color:var(--in);background:#E6E4F5;padding:4px 8px;border-radius:4px}
+ .step h3{font:600 30px/1.12 Poppins;letter-spacing:-.025em;color:var(--in);margin:16px 0 12px}
+.step p{font:400 16px/1.6 Poppins;color:var(--so)}
+.app{position:absolute;left:calc(56px + min(360px,25vw) + 48px);right:56px;top:190px;bottom:64px;background:#fff;border:1px solid var(--li);border-radius:16px;box-shadow:0 40px 80px -40px rgba(20,20,70,.35);display:grid;grid-template-columns:270px 1fr;overflow:hidden}
+.side{border-right:1px solid var(--li);padding:18px;display:flex;flex-direction:column;gap:16px;color:var(--in)}
+.side .lk{display:flex;align-items:center;gap:8px;font:600 17px Poppins;letter-spacing:-.03em}
+.side .lk svg{width:24px;height:24px}
+ .side-title{font:600 11px Poppins;letter-spacing:.12em;color:var(--so);margin-bottom:8px}
+.mat{display:flex;flex-wrap:wrap;gap:5px}
+.mat span{font:500 11px Poppins;padding:4px 8px;border-radius:6px;background:var(--bl);color:var(--in)}
+.mat span.pre{background:var(--in);color:#fff}
+.f{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--li);border-radius:10px;font:500 13px Poppins;color:var(--so);transition:background .5s,border-color .5s,color .5s}
+.f b{font:500 12px Poppins;color:var(--so)}
+.f .tg{width:34px;height:20px;border-radius:999px;background:#D5DAE8;position:relative;transition:background .4s;flex:none}
+.f .tg::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.f.on{border-color:var(--ci);background:#F0FBFE;color:var(--in)}
+.f.on b{color:var(--in)}
+.f.on .tg{background:var(--ci)}
+.f.on .tg::after{transform:translateX(14px)}
+.f.lock{background:#F4F3FB;color:var(--in);border-color:var(--bl-line)}
+.f.lock .tg{background:var(--in)}
+.f.lock .tg::after{transform:translateX(14px)}
+.main{position:relative;display:flex;flex-direction:column;min-width:0}
+.mh{display:flex;justify-content:space-between;align-items:baseline;padding:20px 24px 0}
+.cnt{font:600 56px/1 Poppins;letter-spacing:-.04em;color:var(--in);font-variant-numeric:tabular-nums}
+.cnt small{display:block;font:500 13px Poppins;letter-spacing:0;color:var(--so);margin-top:6px}
+.leg{display:flex;gap:14px;font:12px Poppins;color:var(--so)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.stage{position:relative;flex:1;perspective:1400px;perspective-origin:50% 20%}
+.card{position:absolute;left:50%;top:50%;width:420px;margin-left:-210px;margin-top:-150px;background:#fff;border:1px solid var(--li);border-radius:12px;padding:10px 10px 8px;box-shadow:0 18px 30px -20px rgba(20,20,70,.4);
+  transition:transform .9s var(--ease),opacity .7s;transform-style:preserve-3d}
+.card .tagn{position:absolute;right:8px;top:8px;font:600 10px Poppins;padding:2px 7px;border-radius:5px;background:var(--ch-bg);color:var(--ch);opacity:0;transition:opacity .4s}
+.card.out .tagn{opacity:1}
+.card .wk{--hc:0px;--cg:2px;--df:8.5px;--br:2px;--bp:0;--cl:#EEF0F6}
+.top3{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 24px 20px;align-items:start;pointer-events:none}
+.op{background:#fff;border:1px solid var(--li);border-radius:12px;padding:14px;opacity:0;transform:translateY(40px) scale(.96);transition:transform .8s var(--ease),opacity .6s;box-shadow:0 20px 40px -28px rgba(20,20,70,.45)}
+.on3 .op{opacity:1;transform:none}
+.on3 .op:nth-child(2){transition-delay:.08s}
+.on3 .op:nth-child(3){transition-delay:.16s}
+ .op h3{font:600 14px Poppins;color:var(--in);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+ .op h3 span{font:600 11px Poppins;color:var(--ok);background:var(--ok-bg);padding:3px 8px;border-radius:6px}
+.op .wk{--hc:30px;--cg:2px;--df:9px;--bp:2px 0}
+.op .wk .b{font:600 8.5px/1 "Martian Mono";text-align:center;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em}
+.op ul{list-style:none;margin-top:10px;font:12px/1.5 Poppins;color:var(--so)}
+.op li{padding:5px 0;border-top:1px solid #EEF0F6}
+.op li b{color:var(--in);font-weight:600}
+.nota{position:absolute;left:56px;bottom:22px;font:11px "Martian Mono";color:#8A91AE;z-index:4}
+.after{padding:140px 56px 220px;background:var(--papel-sitio);position:relative;z-index:6}
+ .after h2{font:800 64px "Bricolage Grotesque";letter-spacing:-.03em}
+.after p{font:13px "Martian Mono";color:var(--suave-sitio);margin-top:16px}
+/* Teléfono: lo que en escritorio es una columna de texto y un escenario al lado pasa a escenario arriba y tarjeta de texto fija abajo. */
+@media (max-width:820px){
+  .volver{top:70px;left:20px}
+  .intro{padding:112px 20px 72px}
+  .intro .in{grid-template-columns:minmax(0,1fr);gap:48px}
+  .lock{gap:14px;margin:24px 0 14px;flex-wrap:wrap}
+  .lock svg{width:56px;height:56px}
+  .lock .n{font-size:clamp(40px,13vw,64px)}
+  .res{font-size:17px;max-width:none;margin-top:20px}
+  .fase{margin-top:32px}
+  .fase .lb{font-size:13px}
+  .mock{transform:rotateY(-6deg) rotateX(3deg);transform-origin:50% 50%}
+  .st{height:100svh}
+  .lab,.p1 .lab{left:20px;right:20px;top:66px;width:auto;font-size:11px}
+   .lab h2,.p1 .lab h2{font-size:23px;margin-top:6px;line-height:1.1}
+  .caps{left:20px;right:20px;top:auto;bottom:40px;width:auto;height:172px;transform:none}
+   .cp h3{font-size:21px;margin:8px 0}
+  .cp p{font-size:14px;line-height:1.5}
+  .cp em{font-size:11px}
+  .view{left:0;right:0;top:116px;bottom:226px;-webkit-mask:none;mask:none}
+  .pnl{padding:4px 0}
+  .obj.win{width:400px!important}
+  .src{font-size:9.5px;margin-top:8px}
+  .shot.cr{overflow:hidden;aspect-ratio:var(--ar)}
+  .shot.cr .zm{position:absolute;left:0;top:0;width:100%;transform-origin:calc(var(--ox)*100%) calc(var(--oy)*100%);transform:translate(calc((.5 - var(--ox))*100%),calc((var(--sh)/2 - var(--oy))*100%)) scale(var(--z))}
+  .shot.cr .zm img{display:block}
+  .addr{font-size:10.5px}
+  .vw .bd{grid-template-columns:56px 1fr}
+  .thumbs{padding:8px 6px}
+  .vw .page{padding:10px}
+  .vw .page .shot{border-width:6px}
+  .mark{font-size:10px;padding:4px 7px}
+  .mine .bd{grid-template-columns:minmax(0,1fr)}
+  .mine .wkb{padding:12px 12px 8px}
+  .mine .wk{--hc:30px;--bf:8.5px;--sf:7.5px;--bp:3px 3px}
+  .tries{border-left:0;border-top:1px solid var(--ui-li);padding:10px 12px}
+  .tries div{padding:6px 0;font-size:12px}
+  .tries div small{font-size:11px}
+  .tries .sum{margin-top:8px;font-size:11px}
+  .rail{left:20px;right:20px;bottom:18px;gap:5px;justify-content:stretch}
+  .rail::before,.rail::after,.rail span::before{display:none}
+  .rail span{flex:1;height:3px;border-radius:2px;background:var(--noche-li);font-size:0}
+  .rail span.on,.rail span.done{background:var(--ch2)}
+  .txt{left:20px;right:20px;top:auto;bottom:46px;width:auto;height:150px;transform:none}
+   .step h3{font-size:21px;margin:10px 0 8px}
+  .step p{font-size:14px;line-height:1.5}
+  .nota{left:20px;right:20px;bottom:10px;font-size:9px;line-height:1.35}
+  .app{left:12px;right:12px;top:112px;bottom:206px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .side{border-right:0;border-bottom:1px solid var(--li);padding:10px 12px;gap:0}
+   .side .lk,.side>div:nth-child(2),.side-title{display:none}
+  .side div[style]{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important}
+  .f{padding:5px 10px;font-size:12px}
+  .f br{display:none}
+  .f b{font-size:11.5px;margin-left:4px}
+  .f .tg{width:30px;height:18px}
+  .f .tg::after{width:12px;height:12px}
+  .f.on .tg::after,.f.lock .tg::after{transform:translateX(12px)}
+  .mh{padding:10px 14px 0;flex-wrap:wrap;gap:4px 12px}
+  .cnt{font-size:36px}
+  .cnt small{font-size:12px;margin-top:4px}
+  .leg{flex-wrap:wrap;gap:2px 10px;font-size:10.5px}
+  .card{width:290px;margin-left:-145px;margin-top:-70px}
+  .main:has(.on3) .cnt{display:none}
+  .top3{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:10px;padding:6px 14px 12px}
+  .on3 .top3{pointer-events:auto}
+  .op{flex:0 0 80%;scroll-snap-align:center;padding:10px}
+  .op ul{font-size:11.5px;margin-top:6px}
+  .op li{padding:3px 0}
+  .after{padding:80px 20px 120px}
+   .after h2{font-size:36px}
+}
+@media (max-width:820px) and (max-height:720px){.op .wk{zoom:.75}.op li:nth-child(n+3){display:none}.card{margin-top:-40px}.app:has(.on3){grid-template-rows:minmax(0,1fr)}.app:has(.on3) .side{display:none}}
+@media (prefers-reduced-motion:reduce){.step,.card,.op,.f,.f .tg::after,.cp,.tries div,.rail span{transition:none}.mock .wk .b{opacity:1;transform:none;animation:none!important}}
+}
+</style>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),X=window.DATOS;
+const Dc=['Lun','Mar','Mié','Jue','Vie','Sáb'];
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const cl=v=>Math.min(1,Math.max(0,v)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+// semana: grupos [{M,m,c,cl,s:[[dia,ini,fin,salon]]}] → HTML. Al chocar, los dos bloques se reparten la columna.
+function week(gs,{t0=420,t1=780,h=260,hours=true,lab=Dc,cls=()=>'',body=g=>g.m,sub=(g,s)=>hm(s[1])+'–'+hm(s[2]),clash=false,delay=false}={}){
+  const y=m=>(m-t0)/(t1-t0)*h,cols=[[],[],[],[],[],[]];
+  gs.forEach(g=>g.s.forEach(s=>cols[s[0]].push({g,s})));
+  const hrs=[];for(let t=Math.ceil(t0/60)*60;t<t1;t+=60)hrs.push(t);
+  let html=`<div class="wk"><div></div>${lab.map(d=>`<div class="d">${d}</div>`).join('')}<div class="hr" style="height:${h}px">${hours?hrs.map(t=>`<span style="top:${y(t)}px">${hm(t)}</span>`).join(''):''}</div>`,n=0;
+  cols.forEach(c=>{
+    let ov='';const side=new Map();
+    if(clash)c.forEach((a,i)=>c.slice(i+1).forEach(b=>{if(a.s[1]<b.s[2]&&b.s[1]<a.s[2]){side.set(a,'l x');side.set(b,'r x');
+      const s=Math.max(a.s[1],b.s[1]),f=Math.min(a.s[2],b.s[2]);ov+=`<div class="ov" style="top:${y(s)}px;height:${y(f)-y(s)}px"></div>`}}));
+    html+=`<div class="col" style="height:${h}px">${c.filter(o=>o.s[2]>t0&&o.s[1]<t1).map(o=>`<div class="b ${cls(o.g)} ${side.get(o)||''}" style="top:${y(o.s[1])}px;height:${y(o.s[2])-y(o.s[1])-1}px${delay?`;--dl:${(n++)*70+200}ms`:''}">${body(o.g,o.s)}${sub(o.g,o.s)?`<small>${sub(o.g,o.s)}</small>`:''}</div>`).join('')}${ov}</div>`});
+  return html+'</div>'}
+console.assert(week([{m:'a',s:[[2,600,690]]},{m:'b',s:[[2,645,735]]}],{clash:true}).includes('class="ov"'),'choque visible');
+const cls=g=>g.m==='Precálculo'?'pre':g.c==='147'?'m147':'mov';
+
+// intro: la opción 1 real se arma sola, pieza por pieza
+$('mock').innerHTML=`<div class="hd"><b><svg><use href="#logo"/></svg>sincruce</b><span>sin choques</span></div>
+  <div class="chips"><span>de día</span><span>1 día libre</span><span>mi curso primero</span></div>
+  ${week(X.top[0].g,{t0:420,t1:810,h:300,cls,delay:true,sub:(g,s)=>hm(s[1])})}`;
+new IntersectionObserver(([e])=>{if(e.isIntersecting)$('intro').classList.add('play')},{threshold:.35}).observe($('intro'));
+
+// parte 1: miniaturas del visor y mi semana con el choque
+const thumbs=pag=>Array.from({length:9},(_,i)=>Math.max(1,pag-3)+i).map(n=>`<div class="${n===pag?'on':''}">${n}</div>`).join('');
+$('th6').innerHTML=thumbs(6);$('th2').innerHTML=thumbs(2);
+ $('mine').innerHTML=`<div class="week-title">Mi semana <span>choca el miércoles</span></div>${week([...X.c147,X.pre['142']],{t0:420,t1:810,h:matchMedia('(max-width:820px)').matches?240:340,clash:true,cls:g=>g.M==='PRECALCULO'?'pre':''})}`;
+
+// parte 2: pila de horarios reales que el embudo va descartando
+const stage=$('stage');
+const cards=X.muestra.map((x,j)=>{const e=document.createElement('div');e.className='card';
+  e.innerHTML=`<span class="tagn">${x.noche?'tiene noche':'sin día libre'}</span>`+week(x.g,{t0:420,t1:1320,h:170,hours:false,body:()=>'',sub:()=>'',cls});
+  stage.append(e);return {e,x,j}});
+const AB={'Cálculo diferencial':'CAL','Cultura y deporte':'CUL','Electiva sociohumanística':'ELE','Física mecánica':'FÍS','Programación I':'PRO','Álgebra lineal':'ÁLG','Precálculo':'PRE'};
+const DL={Lun:'lunes',Mar:'martes',Mié:'miércoles',Jue:'jueves',Vie:'viernes'};
+const why=t=>[`<b>Libre el ${t.libre.map(d=>DL[d]).join(' y ')}</b>`,`Precálculo en el <b>${t.pre}</b>; ${t.mov.join(' y ')}`,`${t.en147} de tus 6 materias siguen en el 147`,`${Math.floor(t.hueco/60)} h ${String(t.hueco%60).padStart(2,'0')} min de huecos a la semana · terminas a más tardar a las ${hm(t.fin)}`];
+ $('top3').innerHTML=X.top.map((t,i)=>`<div class="op"><h3>Opción ${i+1}<span>sin choques</span></h3>${week(t.g,{t0:420,t1:930,h:matchMedia('(max-width:820px)').matches?130:200,cls,sub:()=>'',body:g=>AB[g.m]})}<ul>${why(t).map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
+let shownN=X.embudo[0];
+function count(n,label){$('cnt-l').textContent=label;if(n===shownN)return;const a=shownN,t0=performance.now();shownN=n;
+  const tick=t=>{const k=RM?1:Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);$('cnt').textContent=fmt(Math.round(a+(n-a)*e));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function stack(st){
+  let i=0;cards.forEach(({e,x,j})=>{
+    const out=(st>=1&&x.noche)||(st>=2&&!x.libres)||st>=3;
+    e.classList.toggle('out',out&&st<3);
+    if(out){const dir=j%2?1:-1;e.style.opacity=0;e.style.transform=st>=3?`translate3d(0,40px,-200px) scale(.9)`:`translate3d(${dir*340}px,260px,0) rotate(${dir*14}deg)`}
+    else{const k=i++;e.style.opacity=Math.max(.15,1-k*.08);e.style.transform=`translate3d(${k*14}px,${-k*20}px,${-k*70}px) rotateX(14deg) rotateZ(-4deg)`;e.style.zIndex=50-k}});
+  $('top3').parentElement.classList.toggle('on3',st>=3);
+  ['f1','f2','f3'].forEach((id,j)=>$(id).classList.toggle('on',st>j));
+  const L=[[X.embudo[0],'horarios sin choques'],[X.embudo[1],'de día, sin choques'],[X.embudo[2],'de día y con un día libre'],[3,'mejores opciones para ti']][st];count(L[0],L[1])}
+
+// scroll: progreso amortiguado; en la parte 1, una parada por objeto (40 % viaje, 60 % pausa)
+const p1=$('p1'),p2=$('p2'),track=$('track'),view=track.parentElement,steps=[...document.querySelectorAll('.step')],caps=[...document.querySelectorAll('.cp')],rail=$('rail'),railS=[...rail.children],tries=[...$('tries').querySelectorAll('div')];
+const objs=[...track.querySelectorAll('.obj')],NP=objs.length;
+// la ventana y su pie deben caber sobre la barra de progreso: se encogen (zoom) si la pantalla es baja
+const mov=matchMedia('(max-width:820px)');
+const fit=()=>{const ps=objs.map(o=>o.parentElement);ps.forEach(e=>e.style.setProperty('--fit',1));view.style.setProperty('--fit',1);
+  if(mov.matches){ps.forEach(e=>e.style.setProperty('--fit',Math.min(1,(view.clientHeight-12)/e.offsetHeight,(view.clientWidth*.92-4)/e.offsetWidth).toFixed(3)));return} // teléfono: cada ventana se ajusta sola, a lo ancho y a lo alto
+  const h=Math.max(...objs.map(o=>o.parentElement.offsetHeight));view.style.setProperty('--fit',Math.min(1,(view.clientHeight-128)/h).toFixed(3))};
+addEventListener('resize',fit);addEventListener('load',fit);fit();
+const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+// la parte 1 termina 100vh antes: ese tramo lo cubre la hoja de la parte 2 al subir
+const prog1=()=>{const r=p1.getBoundingClientRect();return cl(-r.top/(r.height-2*innerHeight))};
+const pan=p=>{const u=Math.min(NP-1e-4,p*NP),k=Math.floor(u),f=u-k;return {s:k===0?0:k-1+ease(cl(f/.4)),k,hold:cl((f-.4)/.6)}};
+let a1=0,cur=-1,cap=-1;
+function raf(){requestAnimationFrame(raf);
+  const P=pan(prog1());a1+=(P.s-a1)*(RM?1:.085);
+  const W=view.clientWidth*.92;view.style.setProperty('--pw',W+'px');
+  track.style.transform=`translate3d(${view.clientWidth/2-(a1*W+W/2)}px,0,0)`;
+  objs.forEach((o,i)=>{const d=i-a1,ad=Math.min(1.4,Math.abs(d));
+    o.style.transform=`translateZ(${(-ad*260).toFixed(1)}px) rotateY(${(-d*16).toFixed(2)}deg) scale(${(1-ad*.06).toFixed(3)})`;o.parentElement.style.opacity=(1-Math.min(1,ad)*.7).toFixed(3)});
+  const k=Math.round(a1);if(k!==cap){cap=k;caps.forEach((c,i)=>c.classList.toggle('on',i===k));railS.forEach((s,i)=>{s.classList.toggle('on',i===k);s.classList.toggle('done',i<k)})}
+  rail.style.setProperty('--rp',(a1/(NP-1)).toFixed(4));
+  tries.forEach((t,i)=>t.classList.toggle('in',P.k>=4&&(P.k>4||P.hold>i*.18)));
+  const a=$('intro').getBoundingClientRect(),b=p1.getBoundingClientRect(),c=p2.getBoundingClientRect();
+  const p=prog(p2),st=Math.min(3,Math.floor(p*4.2));
+  if(st!==cur){cur=st;steps.forEach((s,i)=>s.classList.toggle('on',i===st));stack(st)}}
+stack(0);cur=0;requestAnimationFrame(raf);
+</script>
+</Base>

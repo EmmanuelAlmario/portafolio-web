@@ -1,0 +1,68 @@
+/* Base común del sitio. Cada sección trae sus propios estilos, anidados bajo su raíz. */
+@font-face{font-family:"Bricolage Grotesque";src:url(/fonts/Bricolage.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(/fonts/Martian.ttf) format("truetype");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url(/fonts/Bebas.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(/fonts/Poppins-Bold.ttf);font-weight:700;font-display:swap}
+
+@view-transition{navigation:auto}
+
+:root{--papel:#fffbf3;--hormigon:#E6E1D8;--tinta:#15110a;--suave:#48423B;--rojo:#fb2b4a;--rojo-osc:#fb2b4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font-family:"Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--rojo-osc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Inicio: la hoja clara sube sobre el hero oscuro (hojas apiladas) */
+.sheet{position:relative;z-index:3;background:var(--papel);border-top:1.5px solid var(--tinta);box-shadow:0 -40px 60px -30px rgba(0,0,0,.6)}
+
+/* Menú: «Emanuel Almario [+]» y el árbol de secciones */
+.t{--tinta:#15110a;--suave:#48423b;--celeste2:#b9b1a4;--menta:#fb2b4a;--mp:#fb2b4a;position:fixed;left:40px;top:18px;z-index:60;padding:9px 16px 10px;border-radius:14px;background:rgba(255,251,243,.8);backdrop-filter:blur(12px) saturate(1.2);border:1px solid rgba(21,17,10,.12);box-shadow:0 10px 30px -18px rgba(0,0,0,.45);transition:background .3s,border-color .3s}
+.t.open{background:rgba(255,251,243,.95)}
+.root{font:700 16px "Bricolage Grotesque";background:none;border:0;cursor:pointer;color:var(--tinta);display:flex;gap:10px;align-items:center;transition:color .3s}
+.root i{font-style:normal;font:12px "Martian Mono";color:var(--suave)}
+.t>ul{display:none;margin-top:10px}
+.t.open>ul{display:block}
+.t ul{list-style:none;position:relative;margin-left:7px;padding-left:18px}
+.t ul::before{content:"";position:absolute;left:0;top:0;bottom:12px;width:1.5px;background:var(--celeste2)}
+.t li{position:relative;padding:5px 0;animation:menu-in .3s backwards}
+.t li::before{content:"";position:absolute;left:-18px;top:14px;width:12px;height:1.5px;background:var(--celeste2);transition:background .2s,width .2s}
+.t li:has(>a:hover)::before,.t li:has(>a:focus-visible)::before{background:var(--menta);width:16px}
+.t a,.t .off{font:13px "Martian Mono";color:var(--suave);text-decoration:none;transition:color .2s,transform .2s;display:inline-block}
+.t .off{opacity:.6}
+.t a:hover,.t a:focus-visible{color:var(--tinta);transform:translateX(4px)}
+.t a.cur{color:var(--tinta)}.t a.cur::after{content:" ←";color:var(--mp)}
+.t .sub{font-size:12px}
+.t .subs{display:none}
+.t li:hover>.subs,.t li:focus-within>.subs,.t a.cur+.subs{display:block}
+@keyframes menu-in{from{opacity:0;transform:translateX(-6px)}}
+body.dk .t{--suave:#b9b1a4;--celeste2:#5b544b}
+body.dk .t{background:rgba(21,17,10,.72);border-color:rgba(255,251,243,.16)}
+body.dk .t.open{background:rgba(21,17,10,.9)}
+body.dk .root,body.dk .t a.cur,body.dk .t a:hover,body.dk .t a:focus-visible{color:#fffbf3}
+
+@media (prefers-reduced-motion:reduce){.t li{animation:none}}
+
+/* Menú compacto: enlaces directos en escritorio, toggle accesible en móvil. */
+.t{inset:18px 40px auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 16px "Bricolage Grotesque";color:#fffbf3;text-decoration:none}
+.root{display:none}
+.t>ul{display:flex;align-items:center;gap:24px;margin:0;padding:0}
+.t.open>ul{display:flex}
+.t ul::before,.t li::before{display:none}
+.t li{padding:0}
+.t a:hover,.t a:focus-visible{transform:translateY(-2px)}
+
+@media (max-width:640px){
+  .t{left:16px;right:16px;display:block;padding:9px 14px 10px}
+  .brand{display:none}
+  .root{display:flex}
+  .t>ul{display:none;margin-top:10px;flex-direction:column;align-items:flex-start;gap:0}
+  .t.open>ul{display:flex}
+  .t li{padding:5px 0}
+}
+
+@media (prefers-reduced-motion:reduce){.t,.t a,.root{transition:none}.t a:hover,.t a:focus-visible{transform:none}}

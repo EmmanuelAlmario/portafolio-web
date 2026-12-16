@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+# notas y prototipos internos: no se publican
+.oil-ui/
+BRIEF.md
+.vercel
+.env*
+# Material de auditoría y herramientas de trabajo internas.
+docs/
+tools/

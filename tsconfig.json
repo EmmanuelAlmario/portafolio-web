@@ -1,0 +1,9 @@
+{
+  "extends": "astro/tsconfigs/base",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", ".oil-ui"],
+  "compilerOptions": {
+    "strict": false,
+    "plugins": [{ "name": "@astrojs/ts-plugin" }]
+  }
+}

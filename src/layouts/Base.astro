@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import 'lenis/dist/lenis.css';
+import Menu from '../components/Menu.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href={url}>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Emanuel Almario">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={og}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Emanuel Almario, desarrollador backend. Java, Spring Boot, PostgreSQL.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <Menu />
+  <slot />
+  <script is:inline>
+    if (location.pathname === '/' && location.hash) {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top);
+    }
+  </script>
+  <script>
+  import Lenis from 'lenis';
+  // Un solo scroll suave para todo el sitio (respeta «reducir movimiento»).
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new Lenis({ autoRaf: true, lerp: .075, wheelMultiplier: .9, anchors: true });
+  // El menú se vuelve claro cuando lo que tiene debajo es una zona oscura ([data-dark]).
+  const menu = document.getElementById('menu')!;
+  let dk = false;
+  const tick = () => {
+    const hit = document.elementsFromPoint(Math.min(200, innerWidth / 2), 40).find((e) => !menu.contains(e));
+    const now = !!hit?.closest('[data-dark]');
+    if (now !== dk) document.body.classList.toggle('dk', (dk = now));
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
